@@ -72,7 +72,7 @@ func get_user_input() (string, string, error) {
 	}
 	location := strings.ToLower(string(user_in_location))
 
-	fmt.Print("Unit [c/f]: ")
+	fmt.Print("Unit[c/f]: ")
 	user_in_unit, _, err := reader.ReadLine()
 	if err != nil {
 		return "", "", errors.New(errMsg)
