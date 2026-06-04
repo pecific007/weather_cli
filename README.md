@@ -1,6 +1,6 @@
 # Weather CLI
 
-Weather CLI is a command line program that makes `http` request to https://weatherapi.com to retrieve data.
+Weather CLI is a command line program that makes `http` request to https://www.weatherapi.com to retrieve data.
 It takes the name of city and temperature unit from `stdin`
 
 ### Example:
