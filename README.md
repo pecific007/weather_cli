@@ -7,7 +7,7 @@ It takes the name of city and temperature unit from `stdin`
 ``` bash
 $ ./run # to compile and run the program
   City name: LA
-  Unit [c/f]: c
+  Unit[c/f]: c
   Time(iso):  2026-06-04 09:48
   Country  :  United States of America
   Temp C   :  17.8
