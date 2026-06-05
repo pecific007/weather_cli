@@ -33,16 +33,20 @@ func main() {
 		return
 	}
 
-	fmt.Println("Time(iso): ", weather.Location.Localtime)
-	fmt.Println("Country  : ", weather.Location.Country)
+	print_data(weather, unit)
+}
+
+func print_data(w WeatherResponse, unit string) {
+	fmt.Println("Time(iso): ", w.Location.Localtime)
+	fmt.Println("Country  : ", w.Location.Country)
 	if unit == "c" || unit == "celcius" {
-		fmt.Println("Temp C   : ", weather.Current.TempC)
+		fmt.Println("Temp C   : ", w.Current.TempC)
 	} else {
-		fmt.Println("Temp F   : ", weather.Current.TempF)
+		fmt.Println("Temp F   : ", w.Current.TempF)
 	}
-	fmt.Println("Condition: ", weather.Current.Condition.Text)
-	fmt.Println("Humidity : ", weather.Current.Humidity)
-	fmt.Println("Uv       : ", weather.Current.Uv)
+	fmt.Println("Condition: ", w.Current.Condition.Text)
+	fmt.Println("Humidity : ", w.Current.Humidity)
+	fmt.Println("Uv       : ", w.Current.Uv)
 }
 
 func get_data_from_api(apiURL string) (WeatherResponse, error) {
