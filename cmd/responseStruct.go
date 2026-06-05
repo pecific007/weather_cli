@@ -55,4 +55,8 @@ type WeatherResponse struct {
 		Dni          float64 `json:"dni"`
 		Gti          float64 `json:"gti"`
 	} `json:"current"`
+	Error struct {
+		Code    int    `json:"code"`
+		Message string `json:"message"`
+	}
 }

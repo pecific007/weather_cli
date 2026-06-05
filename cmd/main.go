@@ -34,6 +34,13 @@ func main() {
 		return
 	}
 
+	if weather.Error.Code != 0 {
+		fmt.Println("ERROR: Invalid location.")
+		fmt.Println("Error Code:", weather.Error.Code)
+		fmt.Println("\033[31mError Mesg:", weather.Error.Message, "\033[0m")
+		return
+	}
+
 	unit, err := get_user_input("Unit[c/f]")
 	if err != nil {
 		fmt.Println("ERROR:", err)
@@ -82,5 +89,17 @@ func get_user_input(prompt string) (string, error) {
 		return "", errors.New(errMsg)
 	}
 	inputLowCase := strings.ToLower(string(user_input))
-	return inputLowCase, nil
+	var result []rune
+	for _, c := range inputLowCase {
+		switch c {
+		case ' ':
+			c = '+'
+
+		case '"':
+			c = '\''
+		}
+
+		result = append(result, c)
+	}
+	return string(result), nil
 }
