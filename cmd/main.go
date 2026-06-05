@@ -20,9 +20,10 @@ func main() {
 	}
 	key := os.Getenv("APIKEY")
 
-	location, unit, err := get_user_input()
+	location, err := get_user_input("City name")
 	if err != nil {
 		fmt.Println("ERROR:", err)
+		return
 	}
 
 	apiURL := fmt.Sprintf("http://api.weatherapi.com/v1/current.json?key=%v&q=%v&aqi=no", key, location)
@@ -33,11 +34,17 @@ func main() {
 		return
 	}
 
+	unit, err := get_user_input("Unit[c/f]")
+	if err != nil {
+		fmt.Println("ERROR:", err)
+		return
+	}
 	print_data(weather, unit)
 }
 
 func print_data(w WeatherResponse, unit string) {
 	fmt.Println("Time(iso): ", w.Location.Localtime)
+	fmt.Println("City     : ", w.Location.Name)
 	fmt.Println("Country  : ", w.Location.Country)
 	if unit == "c" || unit == "celcius" {
 		fmt.Println("Temp C   : ", w.Current.TempC)
@@ -65,23 +72,15 @@ func get_data_from_api(apiURL string) (WeatherResponse, error) {
 	return weather, nil
 }
 
-func get_user_input() (string, string, error) {
+func get_user_input(prompt string) (string, error) {
 	reader := bufio.NewReader(os.Stdin)
 
-	fmt.Print("City name: ")
-	user_in_location, _, err := reader.ReadLine()
-	errMsg := fmt.Sprintf("Could not read input: %v", err)
+	fmt.Printf("%v: ", prompt)
+	user_input, _, err := reader.ReadLine()
 	if err != nil {
-		return "", "", errors.New(errMsg)
+		errMsg := fmt.Sprintf("Error getting input: %v", err)
+		return "", errors.New(errMsg)
 	}
-	location := strings.ToLower(string(user_in_location))
-
-	fmt.Print("Unit[c/f]: ")
-	user_in_unit, _, err := reader.ReadLine()
-	if err != nil {
-		return "", "", errors.New(errMsg)
-	}
-	unit := strings.ToLower(string(user_in_unit))
-
-	return location, unit, nil
+	inputLowCase := strings.ToLower(string(user_input))
+	return inputLowCase, nil
 }
